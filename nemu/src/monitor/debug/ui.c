@@ -99,10 +99,7 @@ static int cmd_info(char *args){
   static const char *gpr32[] = {"eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"};
   static const char *gpr16[] = {"ax",  "cx",  "dx",  "bx",  "sp",  "bp",  "si",  "di"};
   static const char *gpr8[] = {"al",  "cl",  "dl",  "bl",  "ah",  "ch",  "dh",  "bh"};
-  if(arg[0] == 'w'){
-      //监视点，待写
-  }
-  else if(arg[0] == 'r'||arg == NULL){
+  if(arg[0] == 'r'||arg == NULL){
       for (int i = 0; i < 4; i++) {
         printf("| %-4s %010x | %-3s %010x | %-3s %010x|\n",
                gpr32[i], cpu.gpr[i]._32,
@@ -111,15 +108,18 @@ static int cmd_info(char *args){
        }
 
     // 后4个寄存器（esp/ebp/esi/edi）
-    for (int i = 4; i < 8; i++) {
-        printf("| %-4s %010x | %-3s %010x | %-3s %010x|\n",
+        for (int i = 4; i < 8; i++) {
+          printf("| %-4s %010x | %-3s %010x | %-3s %010x|\n",
                gpr32[i], cpu.gpr[i]._32,
                gpr16[i], cpu.gpr[i]._16,
                gpr8[i], cpu.gpr[i]._8[1]);
-    }
+        }
 
     // pc(eip)
-    printf("pc  %010x\n", cpu.eip);
+        printf("pc  %010x\n", cpu.eip);
+  }
+  else if(arg[0] == 'w'){
+  //监视点，待写
   }
   return 0;
 }
