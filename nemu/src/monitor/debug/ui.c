@@ -99,7 +99,7 @@ static int cmd_info(char *args){
   static const char *gpr32[] = {"eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"};
   static const char *gpr16[] = {"ax",  "cx",  "dx",  "bx",  "sp",  "bp",  "si",  "di"};
   static const char *gpr8[] = {"al",  "cl",  "dl",  "bl",  "ah",  "ch",  "dh",  "bh"};
-  if(arg[0] == 'r'||arg == NULL){
+  if(arg == NULL || arg[0] == 'r'){
       for (int i = 0; i < 4; i++) {
         printf("| %-4s %010x | %-3s %010x | %-3s %010x|\n",
                gpr32[i], cpu.gpr[i]._32,
