@@ -38,6 +38,7 @@ static int cmd_q(char *args) {
 
 static int cmd_help(char *args);
 static int cmd_si(char *args);
+static int cmd_info(char *args);
 static struct {
   char *name;
   char *description;
@@ -47,6 +48,7 @@ static struct {
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
   {"si","Execute N instructions, the default number is 1", cmd_si},
+  {"info", "print the state of reg/watchpoint", cmd_info},
   /* TODO: Add more commands */
 
 };
@@ -92,6 +94,35 @@ static int cmd_si(char *args){
   return 0;
 }
 
+static int cmd_info(char *args){
+  char *arg = strtok(NULL, " ");
+  static const char *gpr32[] = {"eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"};
+  static const char *gpr16[] = {"ax",  "cx",  "dx",  "bx",  "sp",  "bp",  "si",  "di"};
+  static const char *gpr8[] = {"al",  "cl",  "dl",  "bl",  "ah",  "ch",  "dh",  "bh"};
+  if(arg[0] == 'w'){
+      //监视点，待写
+  }
+  else if(arg[0] == 'r'||arg == NULL){
+      for (int i = 0; i < 4; i++) {
+        printf("| %-4s %08x | %-3s %08x | %-3s %08x|\n",
+               gpr32[i], cpu.gpr[i]._32,
+               gpr16[i], cpu.gpr[i]._16,
+               gpr8[i], cpu.gpr[i]._8[0]);
+       }
+
+    // 后4个寄存器（esp/ebp/esi/edi）
+    for (int i = 4; i < 8; i++) {
+        printf("| %-4s %08x | %-3s %08x | %-3s %08x|\n",
+               gpr32[i], cpu.gpr[i]._32,
+               gpr16[i], cpu.gpr[i]._16,
+               gpr8[i], cpu.gpr[i]._8[1]);
+    }
+
+    // pc(eip)
+    printf("pc  %08x\n", cpu.eip);
+  }
+  return 0;
+}
 
 void ui_mainloop(int is_batch_mode) {
   if (is_batch_mode) {
