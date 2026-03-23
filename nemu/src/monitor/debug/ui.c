@@ -84,7 +84,7 @@ static int cmd_si(char *args){
   }
   int n;
   if(sscanf(args, "%d", &n) == EOF){//输入无整数
-      printf("Error:please input a number")
+      printf("Error:please input a number");
   }
   else {
       cpu_exec(n);
