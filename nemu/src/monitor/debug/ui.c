@@ -104,7 +104,7 @@ static int cmd_info(char *args){
   }
   else if(arg[0] == 'r'||arg == NULL){
       for (int i = 0; i < 4; i++) {
-        printf("| %-4s %08x | %-3s %08x | %-3s %08x|\n",
+        printf("| %-4s %10x | %-3s %10x | %-3s %10x|\n",
                gpr32[i], cpu.gpr[i]._32,
                gpr16[i], cpu.gpr[i]._16,
                gpr8[i], cpu.gpr[i]._8[0]);
@@ -112,7 +112,7 @@ static int cmd_info(char *args){
 
     // 后4个寄存器（esp/ebp/esi/edi）
     for (int i = 4; i < 8; i++) {
-        printf("| %-4s %08x | %-3s %08x | %-3s %08x|\n",
+        printf("| %-4s %10x | %-3s %10x | %-3s %10x|\n",
                gpr32[i], cpu.gpr[i]._32,
                gpr16[i], cpu.gpr[i]._16,
                gpr8[i], cpu.gpr[i]._8[1]);
