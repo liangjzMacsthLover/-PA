@@ -37,7 +37,7 @@ static int cmd_q(char *args) {
 }
 
 static int cmd_help(char *args);
-
+static int cmd_si(char *args);
 static struct {
   char *name;
   char *description;
@@ -46,7 +46,7 @@ static struct {
   { "help", "Display informations about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
-
+  {"si","Execute N instructions, the default number is 1", cmd_si},
   /* TODO: Add more commands */
 
 };
@@ -75,6 +75,23 @@ static int cmd_help(char *args) {
   }
   return 0;
 }
+
+static int cmd_si(char *args){
+  //没有参数，则默认执行一次
+  if(args == NULL){
+      cpu_exec(1);
+      return 0;
+  }
+  int n;
+  if(sscanf(args, "%d", &n) == EOF){//输入无整数
+      printf("Error:please input a number")
+  }
+  else {
+      cpu_exec(n);
+  }
+  return 0;
+}
+
 
 void ui_mainloop(int is_batch_mode) {
   if (is_batch_mode) {
