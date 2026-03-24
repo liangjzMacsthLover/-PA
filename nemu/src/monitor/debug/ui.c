@@ -137,6 +137,7 @@ static int cmd_x(char *args){
       }
       scan_num += number1;
   }
+  printf("%d",scan_num);
   int length = strlen(expr)-2;
   int expr_val = 0;
   for(int i = 2;i<strlen(expr);i++){
