@@ -156,6 +156,7 @@ static int cmd_x(char *args){
       uint32_t val = vaddr_read(expr_val + (i << 2), 4);
       printf("%08x ", val);
   } 
+  printf("\n");
   return 0;
 }
 
