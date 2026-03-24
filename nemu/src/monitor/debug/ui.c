@@ -6,7 +6,6 @@
 #include <stdlib.h>
 #include <readline/readline.h>
 #include <readline/history.h>
-#include <math.h>
 
 void cpu_exec(uint64_t);
 
@@ -132,16 +131,20 @@ static int cmd_x(char *args){
   char *expr = N + strlen(N) + 1;
   int scan_num = 0;
   for(int i = 0;i<strlen(N);i++){
-      int number = (N[i] - '0');
+      int number1 = (N[i] - '0');
       for(int j = i;j>0;j--){
-          number *= 10;
+          number1 *= 10;
       }
-      scan_num += number;
+      scan_num += number1;
   }
   int length = strlen(expr)-2;
   int expr_val = 0;
   for(int i = 2;i<strlen(expr);i++){
-      expr_val += (i-'0') * pow(16 , --length);
+      int number2 = (expr[i] - '0');
+      for(int j = length-i+1;j>0;j--){
+          number2 *= 16;
+      }
+      expr_val += number2;
   }
   printf("calculate result:");
   for(int i = 0; i<8-length ;i++){
