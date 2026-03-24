@@ -22,13 +22,11 @@ typedef struct {
     };
 
     /* gpr 数组 + 子寄存器重叠 */
-    struct {
       union {
         uint32_t _32;
         uint16_t _16;
         uint8_t  _8[2];
       } gpr[8];
-    };
   };
   vaddr_t eip;
 } CPU_state;
