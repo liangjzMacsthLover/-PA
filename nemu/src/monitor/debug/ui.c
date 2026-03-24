@@ -128,12 +128,11 @@ static int cmd_info(char *args){
 
 static int cmd_x(char *args){
   char *N = strtok(args, " ");
-  printf("%s",N);
   char *expr = N + strlen(N) + 1;
   int scan_num = 0;
   for(int i = 0;i<strlen(N);i++){
       int number1 = (N[i] - '0');
-      for(int j = i;j>0;j--){
+      for(int j = strlen(N)-i-1;j>0;j--){
           number1 *= 10;
       }
       scan_num += number1;
