@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <readline/readline.h>
 #include <readline/history.h>
+#include <math.h>
 
 void cpu_exec(uint64_t);
 
@@ -39,6 +40,7 @@ static int cmd_q(char *args) {
 static int cmd_help(char *args);
 static int cmd_si(char *args);
 static int cmd_info(char *args);
+static int cmd_x(char *args);
 static struct {
   char *name;
   char *description;
@@ -49,6 +51,7 @@ static struct {
   { "q", "Exit NEMU", cmd_q },
   {"si","Execute N instructions, the default number is 1", cmd_si},
   {"info", "print the state of reg/watchpoint", cmd_info},
+  {"x", "scan the memory", cmd_x},
   /* TODO: Add more commands */
 
 };
@@ -121,6 +124,34 @@ static int cmd_info(char *args){
   else if(arg[0] == 'w'){
   //监视点，待写
   }
+  return 0;
+}
+
+static int cmd_x(char *args){
+  char *N = strtok(args, " ");
+  char *expr = N + strlen(N) + 1;
+  int scan_num = 0;
+  for(int i = 0;i<strlen(N);i++){
+      int number = (N[i] - '0');
+      for(int j = i;j>0;j--){
+          number *= 10;
+      }
+      scan_num += number;
+  }
+  int length = strlen(expr)-2;
+  int expr_val = 0;
+  for(int i = 2;i<strlen(expr);i++){
+      expr_val += (i-'0') * pow(16 , --length);
+  }
+  printf("calculate result:");
+  for(int i = 0; i<8-length ;i++){
+      printf("%c", '0');
+  } 
+  printf("%s,    %d\n", expr+2, expr_val);
+  for(int i = 0; i < scan_num; i++){
+      uint32_t val = vaddr_read(expr_val + (i << 2), 4);
+      printf("%08x ", val);
+  } 
   return 0;
 }
 
