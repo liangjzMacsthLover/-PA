@@ -176,9 +176,12 @@ uint32_t expr(char *e, bool *success) {
     *success = false;
     return 0;
   }
-
+  
   /* TODO: Insert codes to evaluate the expression. */
-  TODO();
+  *success = true;
+  return eval(0,nr_token,*success);
+}
 
-  return 0;
+uint32_t eval(uint32_t p, uint32_t q, bool *success){
+
 }

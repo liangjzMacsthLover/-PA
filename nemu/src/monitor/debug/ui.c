@@ -51,6 +51,7 @@ static struct {
   {"si","Execute N instructions, the default number is 1", cmd_si},
   {"info", "print the state of reg/watchpoint", cmd_info},
   {"x", "scan the memory", cmd_x},
+  {"p", "calculate the value of the expr", cmd_p}
   /* TODO: Add more commands */
 
 };
@@ -126,6 +127,8 @@ static int cmd_info(char *args){
   return 0;
 }
 
+
+
 static int cmd_x(char *args){
   char *N = strtok(args, " ");
   char *expr = N + strlen(N) + 1;
@@ -158,6 +161,12 @@ static int cmd_x(char *args){
   } 
   printf("\n");
   return 0;
+}
+
+static int cmd_p(char *args){
+  
+
+
 }
 
 void ui_mainloop(int is_batch_mode) {
