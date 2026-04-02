@@ -7,12 +7,22 @@
 #include <regex.h>
 
 enum {
-  TK_NOTYPE = 256, TK_EQ
+  TK_NOTYPE = 256, TK_EQ, TK_REGISTER, TK_NUMBER, TK_NOTEQ, TK_AND, TK_OR
 
   /* TODO: Add more token types */
 
 };
-
+enum {
+OP_LV0 = 0 , // number,register
+OP_LV1 = 10 , // ( )
+ OP_LV2_1 = 21 ,// unary+,−
+OP_LV2_2 = 22 ,// deference *
+OP_LV3 = 30 , // * , / , %
+OP_LV4 = 40 , // + , −
+OP_LV7 = 70 , // == , !=
+OP_LV11 = 110 , // &&
+OP_LV12 = 120 , // ||
+};
 static struct rule {
   char *regex;
   int token_type;
@@ -24,7 +34,18 @@ static struct rule {
 
   {" +", TK_NOTYPE},    // spaces
   {"\\+", '+'},         // plus
-  {"==", TK_EQ}         // equal
+  {"\\-",      '-'},
+  {"\\*",      '*'},
+  {"/",        '/'},
+  {"\\(",      '('},
+  {"\\)",      ')'},
+  {"\\$[a-zA-Z0-9]+", TK_REGISTER},
+  {"0[xX][0-9a-fA-F]+", TK_NUMBER},
+  {"0|[1-9][0-9]*", TK_NUMBER},
+  {"!=",       TK_NOTEQ},
+  {"&&",       TK_AND},
+  {"\\|\\|",   TK_OR},
+  {"==",       TK_EQ},
 };
 
 #define NR_REGEX (sizeof(rules) / sizeof(rules[0]) )
@@ -51,6 +72,7 @@ void init_regex() {
 typedef struct token {
   int type;
   char str[32];
+  int precedence;//token优先级
 } Token;
 
 Token tokens[32];
@@ -80,7 +102,60 @@ static bool make_token(char *e) {
          */
 
         switch (rules[i].token_type) {
-          default: TODO();
+          case '+' :
+          case '-' :
+		tokens[nr_token].type=rules[i].token_type;
+		tokens[nr_token].precedence = OP_LV4 ;
+		++nr_token;
+		break;
+          case '*' :
+          case '/' :
+		tokens[nr_token].type = rules[i].token_type;
+		tokens[nr_token].precedence = OP_LV3;
+		++nr_token;
+		break;
+          case '(':
+	  case ')':
+		tokens[nr_token].type = rules[i].token_type;
+		tokens[nr_token].precedence = OP_LV1;
+		++nr_token;
+		break;
+	  case TK_REGISTER:
+	  case TK_NUMBER:
+		tokens[nr_token].type = rules[i].token_type;
+		tokens[nr_token].precedence = OP_LV0;
+		int max_len = sizeof(tokens[nr_token].str) - 1;  // 留1字节给\0
+
+                // 检查是否超长
+    		if (substr_len > max_len) {
+        		printf("错误：数字/寄存器名字太长！\n");
+        		return false;  // 拒绝
+   		}
+		strncpy(tokens[nr_token].str, substr_start, substr_len);
+		tokens[nr_token].str[substr_len] = '\0';  // 必须手动结束
+		nr_token++;
+		break;
+	  case TK_NOTEQ:
+	  case TK_EQ:
+		tokens[nr_token].type = rules[i].token_type;
+		tokens[nr_token].precedence = OP_LV7;
+		++nr_token;
+		break;
+	  case TK_AND:
+		tokens[nr_token].type = rules[i].token_type;
+		tokens[nr_token].precedence = OP_LV11;
+		++nr_token;
+		break;
+	  case TK_OR:
+		tokens[nr_token].type = rules[i].token_type;
+		tokens[nr_token].precedence = OP_LV12;
+		++nr_token;
+		break;
+	  case TK_NOTYPE:
+		break;
+          default: 
+		printf("错误：表达式有误！\n");
+		return false;
         }
 
         break;
