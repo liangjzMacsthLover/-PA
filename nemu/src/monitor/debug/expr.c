@@ -10,7 +10,7 @@
 uint32_t eval(uint32_t p, uint32_t q, bool *success);
 bool check_parentheses(uint32_t p, uint32_t q, bool *success);
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_REGISTER, TK_NUMBER, TK_NOTEQ, TK_AND, TK_OR
+  TK_NOTYPE = 256, TK_EQ, TK_REGISTER, TK_NUMBER,TK_NUMBER_HEX, TK_NOTEQ, TK_AND, TK_OR
 
   /* TODO: Add more token types */
 
@@ -43,7 +43,7 @@ static struct rule {
   {"\\(",      '('},
   {"\\)",      ')'},
   {"\\$[a-zA-Z0-9]+", TK_REGISTER},
-  {"0[xX][0-9a-fA-F]+", TK_NUMBER},
+  {"0[xX][0-9a-fA-F]+", TK_NUMBER_HEX},
   {"0|[1-9][0-9]*", TK_NUMBER},
   {"!=",       TK_NOTEQ},
   {"&&",       TK_AND},
@@ -124,6 +124,7 @@ static bool make_token(char *e) {
 		++nr_token;
 		break;
 	  case TK_REGISTER:
+	  case TK_NUMBER_HEX:
 	  case TK_NUMBER:
 		tokens[nr_token].type = rules[i].token_type;
 		tokens[nr_token].precedence = OP_LV0;
@@ -191,14 +192,42 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
     return 0;
   }
   else if (p == q) {//单个token，分情况，数字直接取，寄存器要处理一下
-    uint32_t temp = atoi(tokens[p].str);
-    return temp;
+    uint32_t tmp = 0;
+    switch(tokens[p].type){
+	case TK_NUMBER://十进制
+		tmp = atoi(tokens[p].str);
+		return tmp;
+	case TK_NUMBER_HEX://十六
+		tmp = 0;
+		tmp = sscanf(tokens[p].str, "%x",&tmp);
+		return tmp;
+	case TK_REGISTER://寄存器中的值
+		if(strcmp(tokens[p].str, "$eax"))
+		    return cpu.eax;
+		if(strcmp(tokens[p].str, "$ebx"))
+		    return cpu.ebx; 
+		if(strcmp(tokens[p].str, "$ecx"))
+		    return cpu.ecx;
+		if(strcmp(tokens[p].str, "$esp"))
+		    return cpu.esp; 
+		if(strcmp(tokens[p].str, "$ebp"))
+		    return cpu.ebp;
+		if(strcmp(tokens[p].str, "$esi"))
+		    return cpu.esi;
+		if(strcmp(tokens[p].str, "$edi"))
+		    return cpu.edi;
+		if(strcmp(tokens[p].str, "$eip"))
+		    return cpu.eip; 
+	default:
+		*success = false;
+		return 0;
+    }
   }
   else if (check_parentheses(p,q,success)==true) {
     return eval(p+1,q-1,success);
   }
   else {
-   
+    
   }
   return 0;
 }
