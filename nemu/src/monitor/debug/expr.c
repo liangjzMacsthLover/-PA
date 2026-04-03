@@ -191,7 +191,8 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
     return 0;
   }
   else if (p == q) {//单个token，分情况，数字直接取，寄存器要处理一下
-    
+    uint32_t temp = atoi(tokens[p].str);
+    return temp;
   }
   else if (check_parentheses(p,q,success)==true) {
     return eval(p+1,q-1,success);
