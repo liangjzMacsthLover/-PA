@@ -5,7 +5,10 @@
  */
 #include <sys/types.h>
 #include <regex.h>
+#include <stdlib.h>
 
+uint32_t eval(uint32_t p, uint32_t q, bool *success);
+bool check_parentheses(uint32_t p, uint32_t q, bool *success);
 enum {
   TK_NOTYPE = 256, TK_EQ, TK_REGISTER, TK_NUMBER, TK_NOTEQ, TK_AND, TK_OR
 
@@ -179,9 +182,28 @@ uint32_t expr(char *e, bool *success) {
   
   /* TODO: Insert codes to evaluate the expression. */
   *success = true;
-  return eval(0,nr_token,*success);
+  return eval(0,nr_token,success);
 }
 
 uint32_t eval(uint32_t p, uint32_t q, bool *success){
+  if(p>q){//p>q,表达式不正确
+    *success = false;
+    return 0;
+  }
+  else if (p == q) {//单个token，分情况，数字直接取，寄存器要处理一下
+    
+  }
+  else if (check_parentheses(p,q,success)==true) {
+    return eval(p+1,q-1,success);
+  }
+  else {
+   
+  }
+  return 0;
+}
+
+bool check_parentheses(uint32_t p, uint32_t q, bool *success){
+return true;
+
 
 }
