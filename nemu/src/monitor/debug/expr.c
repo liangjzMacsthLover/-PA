@@ -231,7 +231,7 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
     int op = 0;
     char op_type = '0';
     int leftCount = 0;//检查括号，如果运算符在括号里，则一定不是
-    int precedence = 1000;
+    int precedence = 0;
     for (int i = p; i<=q;i++){
 	if(tokens[i].type == '(')leftCount++;
 	if(tokens[i].type == ')')leftCount--;
