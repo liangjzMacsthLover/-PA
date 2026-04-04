@@ -171,7 +171,7 @@ static int cmd_p(char *args){
   }
 
   bool success;
-  printf("reach cmd_p");
+  printf("到达cmd");
   uint32_t val = expr(args, &success);
   if(!success) {
 	printf("invalid expression: '%s'\n", args);
