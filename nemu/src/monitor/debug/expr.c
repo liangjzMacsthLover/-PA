@@ -187,6 +187,7 @@ uint32_t expr(char *e, bool *success) {
 }
 
 uint32_t eval(uint32_t p, uint32_t q, bool *success){
+  printf("到达eval");
   if(p>q){//p>q,表达式不正确
     *success = false;
     return 0;
