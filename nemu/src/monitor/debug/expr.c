@@ -139,6 +139,7 @@ static bool make_token(char *e) {
 		strncpy(tokens[nr_token].str, substr_start, substr_len);
 		tokens[nr_token].str[substr_len] = '\0';  // 必须手动结束
 		nr_token++;
+		printf("maketoken正常");
 		break;
 	  case TK_NOTEQ:
 	  case TK_EQ:
@@ -184,7 +185,7 @@ uint32_t expr(char *e, bool *success) {
   
   /* TODO: Insert codes to evaluate the expression. */
   *success = true;
-  return eval(0,nr_token, success);
+  return eval(0,nr_token - 1, success);
 }
 
 uint32_t eval(uint32_t p, uint32_t q, bool *success){
