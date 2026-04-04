@@ -177,9 +177,11 @@ static bool make_token(char *e) {
 
 uint32_t expr(char *e, bool *success) {
   if (!make_token(e)) {
+printf("1\n");
     *success = false;
     return 0;
   }
+printf("2\n");
   /* TODO: Insert codes to evaluate the expression. */
   *success = true;
   return eval(0,nr_token - 1, success);
