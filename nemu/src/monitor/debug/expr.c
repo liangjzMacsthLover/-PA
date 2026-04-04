@@ -10,7 +10,7 @@
 uint32_t eval(uint32_t p, uint32_t q, bool *success);
 bool check_parentheses(uint32_t p, uint32_t q, bool *success);
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_REGISTER, TK_NUMBER,TK_NUMBER_HEX, TK_NOTEQ, TK_AND, TK_OR
+  TK_NOTYPE = 256, TK_EQ, TK_REGISTER, TK_NUMBER,TK_NUMBER_HEX, TK_NOTEQ, TK_AND, TK_OR, TK_NEG
 
   /* TODO: Add more token types */
 
@@ -18,7 +18,7 @@ enum {
 enum {
 OP_LV0 = 0 , // number,register
 OP_LV1 = 10 , // ( )
- OP_LV2_1 = 21 ,// unary+,−
+OP_LV2_1 = 21 ,// unary+,−
 OP_LV2_2 = 22 ,// deference *
 OP_LV3 = 30 , // * , / , %
 OP_LV4 = 40 , // + , −
@@ -181,6 +181,10 @@ uint32_t expr(char *e, bool *success) {
     return 0;
   }
   /* TODO: Insert codes to evaluate the expression. */
+  for (int i = 0;i < nr_token; i++){
+	if(tokens[i].type == '-' && (i == 0 || tokens[i-1].type != TK_NUMBER || tokens[i-1].type != TK_NUMBER_HEX || tokens[i-1].type != TK_REGISTER || tokens[i-1].type != ')')){ tokens[i].type = TK_NEG; tokens[i].precedence = OP_LV2_1;
+  	}
+  }
   *success = true;
   return eval(0,nr_token - 1, success);
 }
@@ -228,7 +232,7 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
   else {//找支配运算符
     if(*success == false)return 0;
     int op = 0;
-    char op_type = '0';
+    int op_type = 0;
     int leftCount = 0;//检查括号，如果运算符在括号里，则一定不是
     int precedence = 0;
     for (int i = p; i<=q;i++){
@@ -239,15 +243,25 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
         else if(tokens[i].type == '-' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '-';precedence = tokens[i].precedence;}
         else if(tokens[i].type == '*' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '*';precedence = tokens[i].precedence;}
         else if(tokens[i].type == '/' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '/';precedence = tokens[i].precedence;}
+	else if(tokens[i].type == TK_NEG && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = TK_NEG;precedence = tokens[i].precedence;}
     }
-    uint32_t val1 = eval(p,op-1,success);
-    uint32_t val2 = eval(op+1,q,success);
-    switch (op_type){
-      case '+': return val1+val2;
-      case '-': return val1 - val2;
-      case '*': return val1 * val2;
-      case '/': return val1 / val2;//除0怎么办
-      default: assert(0);
+//如果是双目运算符
+    if(op_type == '+' ||op_type == '-' ||op_type == '*' ||op_type == '/'){
+	uint32_t val1 = eval(p,op-1,success);
+	uint32_t val2 = eval(op+1,q,success);
+	switch (op_type){
+	      case '+': return val1+val2;
+	      case '-': return val1 - val2;
+	      case '*': return val1 * val2;
+	      case '/': return val1 / val2;//除0怎么办
+	      default: assert(0);
+	}
+    }//单目
+    else{
+	switch (op_type){
+              case TK_NEG: return 0 - eval(op+1,q,success);
+	      default: assert(0);
+        }
     }
   }
 }
