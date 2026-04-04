@@ -255,6 +255,7 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 
 bool check_parentheses(uint32_t p, uint32_t q, bool *success){//查找最外层多余括号，同时查找是否括号排布正确，具体来讲，返回值指示是否可去括号，success指示正确与否
   uint32_t leftCount = 0;//左括号个数，遇到右括号--
+  printf("可以执行到check");
   for(int i = p; i<=q;i++){
 
   	if(tokens[i].type == '(')leftCount++;
