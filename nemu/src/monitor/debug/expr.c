@@ -236,10 +236,10 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	if(tokens[i].type == '(')leftCount++;
 	if(tokens[i].type == ')')leftCount--;
 //先做算数运算
-	if(tokens[i].type == '+' && leftCount == 0 && tokens[i].precedence < precedence){op = i;op_type = '+';precedence = tokens[i].precedence;}
-        else if(tokens[i].type == '-' && leftCount == 0 && tokens[i].precedence < precedence){op = i;op_type = '-';precedence = tokens[i].precedence;}
-        else if(tokens[i].type == '*' && leftCount == 0 && tokens[i].precedence < precedence){op = i;op_type = '*';precedence = tokens[i].precedence;}
-        else if(tokens[i].type == '/' && leftCount == 0 && tokens[i].precedence < precedence){op = i;op_type = '/';precedence = tokens[i].precedence;}
+	if(tokens[i].type == '+' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '+';precedence = tokens[i].precedence;}
+        else if(tokens[i].type == '-' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '-';precedence = tokens[i].precedence;}
+        else if(tokens[i].type == '*' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '*';precedence = tokens[i].precedence;}
+        else if(tokens[i].type == '/' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '/';precedence = tokens[i].precedence;}
     }
     uint32_t val1 = eval(p,op-1,success);
     uint32_t val2 = eval(op+1,q,success);
