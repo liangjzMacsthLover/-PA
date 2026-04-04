@@ -265,7 +265,7 @@ printf("check\n");
 	    return false;
 	}  
   }
-  if(tokens[p].type == '('){
+  if(tokens[p].type == '(' && tokens[q].type == ')'){
 	*success = true;
 	return true;  
   }
