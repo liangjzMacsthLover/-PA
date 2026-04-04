@@ -126,6 +126,7 @@ static bool make_token(char *e) {
 	  case TK_REGISTER:
 	  case TK_NUMBER_HEX:
 	  case TK_NUMBER:
+{
 		tokens[nr_token].type = rules[i].token_type;
 		tokens[nr_token].precedence = OP_LV0;
 		int max_len = sizeof(tokens[nr_token].str) - 1;  // 留1字节给\0
@@ -137,8 +138,9 @@ static bool make_token(char *e) {
    		}
 		strncpy(tokens[nr_token].str, substr_start, substr_len);
 		tokens[nr_token].str[substr_len] = '\0';  // 必须手动结束
-		nr_token++;
+		++nr_token;
 		break;
+}
 	  case TK_NOTEQ:
 	  case TK_EQ:
 		tokens[nr_token].type = rules[i].token_type;
