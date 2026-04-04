@@ -165,9 +165,19 @@ static int cmd_x(char *args){
 }
 
 static int cmd_p(char *args){
+  if(args == NULL) { 
+	puts("Command format: \"p EXPR\"");
+	return 0;
+  }
+
+  bool success;
+  uint32_t val = expr(args, &success);
+  if(!success) {
+	printf("invalid expression: '%s'\n", args);
+  } else {
+	printf("%d\n", val);
+  }
   return 0;
-
-
 }
 
 void ui_mainloop(int is_batch_mode) {

@@ -226,14 +226,47 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
   else if (check_parentheses(p,q,success)==true) {
     return eval(p+1,q-1,success);
   }
-  else {
-    
+  else {//找支配运算符
+    if(*success == false)return 0;
+    int op = 0;
+    char op_type = '0';
+    int leftCount = 0;//检查括号，如果运算符在括号里，则一定不是
+    int precedence = 1000;
+    for (int i = p; i<=q;i++){
+	if(tokens[i].type == '(')leftCount++;
+	if(tokens[i].type == ')')leftCount--;
+//先做算数运算
+	if(tokens[i].type == '+' && leftCount == 0 && tokens[i].precedence < precedence){op = i;op_type = '+';precedence = tokens[i].precedence;}
+        else if(tokens[i].type == '-' && leftCount == 0 && tokens[i].precedence < precedence){op = i;op_type = '-';precedence = tokens[i].precedence;}
+        else if(tokens[i].type == '*' && leftCount == 0 && tokens[i].precedence < precedence){op = i;op_type = '*';precedence = tokens[i].precedence;}
+        else if(tokens[i].type == '/' && leftCount == 0 && tokens[i].precedence < precedence){op = i;op_type = '/';precedence = tokens[i].precedence;}
+    }
+    uint32_t val1 = eval(p,op-1,success);
+    uint32_t val2 = eval(op+1,q,success);
+    switch (op_type){
+      case '+': return val1+val2;
+      case '-': return val1 - val2;
+      case '*': return val1 * val2;
+      case '/': return val1 / val2;//除0怎么办
+      default: assert(0);
+    }
   }
-  return 0;
 }
 
-bool check_parentheses(uint32_t p, uint32_t q, bool *success){
-return true;
+bool check_parentheses(uint32_t p, uint32_t q, bool *success){//查找最外层多余括号，同时查找是否括号排布正确，具体来讲，返回值指示是否可去括号，success指示正确与否
+  uint32_t leftCount = 0;//左括号个数，遇到右括号--
+  for(int i = p; i<=q;i++){
 
-
+  	if(tokens[i].type == '(')leftCount++;
+	if(tokens[i].type == ')')leftCount--;
+	if(leftCount < 0){
+	    *success = false;
+	    return false;
+	}  
+  }
+  if(tokens[p].type == '('){
+	*success = true;
+	return true;  
+  }
+  return false;
 }
