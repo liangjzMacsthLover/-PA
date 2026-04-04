@@ -176,19 +176,17 @@ static bool make_token(char *e) {
 }
 
 uint32_t expr(char *e, bool *success) {
-  printf("reach expr");
   if (!make_token(e)) {
     *success = false;
     return 0;
   }
-  printf("reach expr");
+  printf("到达eval");
   /* TODO: Insert codes to evaluate the expression. */
   *success = true;
   return eval(0,nr_token - 1, success);
 }
 
 uint32_t eval(uint32_t p, uint32_t q, bool *success){
-  printf("到达eval");
   if(p>q){//p>q,表达式不正确
     *success = false;
     return 0;
