@@ -10,7 +10,7 @@
 uint32_t eval(uint32_t p, uint32_t q, bool *success);
 bool check_parentheses(uint32_t p, uint32_t q, bool *success);
 enum {
-  TK_NOTYPE = 256, TK_EQ, TK_REGISTER, TK_NUMBER,TK_NUMBER_HEX, TK_NOTEQ, TK_AND, TK_OR, TK_NEG
+  TK_NOTYPE = 256, TK_EQ, TK_REGISTER, TK_NUMBER,TK_NUMBER_HEX, TK_NOTEQ, TK_AND, TK_OR, TK_NEG, TK_DEREF
 
   /* TODO: Add more token types */
 
@@ -184,6 +184,7 @@ uint32_t expr(char *e, bool *success) {
   for (int i = 0;i < nr_token; i++){
 	if(tokens[i].type == '-' && (i == 0 || tokens[i-1].type != TK_NUMBER || tokens[i-1].type != TK_NUMBER_HEX || tokens[i-1].type != TK_REGISTER || tokens[i-1].type != ')')){ tokens[i].type = TK_NEG; tokens[i].precedence = OP_LV2_1;
   	}
+	if(tokens[i].type == '*' && (i == 0 || tokens[i-1].type != TK_NUMBER || tokens[i-1].type != TK_NUMBER_HEX || tokens[i-1].type != TK_REGISTER || tokens[i-1].type != ')')){tokens[i].type = TK_DEREF; tokens[i].precedence = OP_LV2_2;}
   }
   *success = true;
   return eval(0,nr_token - 1, success);
@@ -205,21 +206,21 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 		sscanf(tokens[p].str, "%x",&tmp);
 		return tmp;
 	case TK_REGISTER://寄存器中的值
-		if(strcmp(tokens[p].str, "$eax"))
+		if(!strcmp(tokens[p].str, "$eax"))
 		    return cpu.eax;
-		if(strcmp(tokens[p].str, "$ebx"))
+		if(!strcmp(tokens[p].str, "$ebx"))
 		    return cpu.ebx; 
-		if(strcmp(tokens[p].str, "$ecx"))
+		if(!strcmp(tokens[p].str, "$ecx"))
 		    return cpu.ecx;
-		if(strcmp(tokens[p].str, "$esp"))
+		if(!strcmp(tokens[p].str, "$esp"))
 		    return cpu.esp; 
-		if(strcmp(tokens[p].str, "$ebp"))
+		if(!strcmp(tokens[p].str, "$ebp"))
 		    return cpu.ebp;
-		if(strcmp(tokens[p].str, "$esi"))
+		if(!strcmp(tokens[p].str, "$esi"))
 		    return cpu.esi;
-		if(strcmp(tokens[p].str, "$edi"))
+		if(!strcmp(tokens[p].str, "$edi"))
 		    return cpu.edi;
-		if(strcmp(tokens[p].str, "$eip"))
+		if(!strcmp(tokens[p].str, "$eip"))
 		    return cpu.eip; 
 	default:
 		*success = false;
@@ -244,9 +245,14 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
         else if(tokens[i].type == '*' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '*';precedence = tokens[i].precedence;}
         else if(tokens[i].type == '/' && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = '/';precedence = tokens[i].precedence;}
 	else if(tokens[i].type == TK_NEG && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = TK_NEG;precedence = tokens[i].precedence;}
+	else if(tokens[i].type == TK_EQ && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = TK_EQ;precedence = tokens[i].precedence;}
+	else if(tokens[i].type == TK_NOTEQ && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = TK_NOTEQ;precedence = tokens[i].precedence;}
+	else if(tokens[i].type == TK_AND && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = TK_AND;precedence = tokens[i].precedence;}
+	else if(tokens[i].type == TK_OR && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = TK_OR;precedence = tokens[i].precedence;}
+	else if(tokens[i].type == TK_DEREF && leftCount == 0 && tokens[i].precedence >= precedence){op = i;op_type = TK_DEREF;precedence = tokens[i].precedence;}
     }
 //如果是双目运算符
-    if(op_type == '+' ||op_type == '-' ||op_type == '*' ||op_type == '/'){
+    if(op_type == '+' ||op_type == '-' ||op_type == '*' ||op_type == '/'||op_type == TK_EQ||op_type == TK_NOTEQ||op_type == TK_AND ||op_type == TK_OR){
 	uint32_t val1 = eval(p,op-1,success);
 	uint32_t val2 = eval(op+1,q,success);
 	switch (op_type){
@@ -254,12 +260,18 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	      case '-': return val1 - val2;
 	      case '*': return val1 * val2;
 	      case '/': return val1 / val2;//除0怎么办
+	      case TK_EQ: return val1 == val2;
+	      case TK_NOTEQ: return val1 != val2;
+	      case TK_AND: return val1 && val2;
+	      case TK_OR: return val1 || val2;
 	      default: assert(0);
 	}
     }//单目
     else{
+	uint32_t val = 0;
 	switch (op_type){
               case TK_NEG: return 0 - eval(op+1,q,success);
+	      case TK_DEREF: return vaddr_read(val, 4);
 	      default: assert(0);
         }
     }
