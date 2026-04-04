@@ -126,6 +126,7 @@ static bool make_token(char *e) {
 	  case TK_REGISTER:
 	  case TK_NUMBER_HEX:
 	  case TK_NUMBER:
+		printf("执行到\n");
 		tokens[nr_token].type = rules[i].token_type;
 		tokens[nr_token].precedence = OP_LV0;
 		int max_len = sizeof(tokens[nr_token].str) - 1;  // 留1字节给\0
