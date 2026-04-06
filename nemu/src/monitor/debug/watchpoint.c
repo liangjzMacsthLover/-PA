@@ -46,6 +46,8 @@ int set_wp(char *e){
   p->val = val;
   char*tmp = e;
   strcpy(p->expression, tmp);
+  p->next = head;
+  head = p;
   return p->NO;
 }
 
