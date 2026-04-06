@@ -13,5 +13,8 @@ typedef struct watchpoint {
 
 
 } WP;
-
+int set_wp(char*e);
+bool delete_wp(int NO);
+void delete_all_wp();
+void print_wp();
 #endif

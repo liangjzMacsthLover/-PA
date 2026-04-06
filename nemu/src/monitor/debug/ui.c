@@ -2,7 +2,7 @@
 #include "monitor/expr.h"
 #include "monitor/watchpoint.h"
 #include "nemu.h"
-
+#include<string.h>
 #include <stdlib.h>
 #include <readline/readline.h>
 #include <readline/history.h>
@@ -128,6 +128,10 @@ static int cmd_info(char *args){
   }
   else if(arg[0] == 'w'){
   //监视点，待写
+	print_wp();
+  }
+  else{
+	printf("输入的info参数有误：'%c'\n",arg[0]);
   }
   return 0;
 }
@@ -185,10 +189,44 @@ static int cmd_p(char *args){
 }
 
 static int cmd_w(char *args){
+  if(args == NULL){
+	printf("请输入表达式\n");
+	return 0;
+  }
+  args += strspn(args," ");
+  int NO = set_wp(args);
+  if(NO == -1){
+	printf("表达式非法\n");
+  }
+  printf("已成功设置监视点\n");
   return 0;
 }
 
 static int cmd_d(char *args){
+  char *p = strtok(NULL, " ");
+  if(p == NULL) {
+	char c;
+	while(1) {
+		printf("是否要删除所有监视点 (y or n)");
+		c = getchar();
+		
+		switch(c) {
+			case 'y': 
+				delete_all_wp();
+				return 0;
+			case 'n': return 0;
+			default: puts("Please answer y or n.");
+		}
+	}
+  }	
+  int NO;
+  for(; p != NULL; p = strtok(NULL, " ")) {
+	if(sscanf(p, "%d", &NO) != 1) {
+		printf("输入的监视点序号有误: '%s'\n", p);
+		return 0;
+	}
+	delete_wp(NO);
+  }
   return 0;
 }
 

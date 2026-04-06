@@ -28,24 +28,11 @@ WP* new_wp(){
   return p;
 }
 
-void free_wp(WP *wp){//要不要考率wp为NULL
-  assert(wp != NULL);
+void free_wp(WP *wp){//要不要考率wp为NULL or 超出
   for(int i = 0;i<sizeof(wp->expression);i++){
 	wp->expression[i] = '\0';
   }
   wp->val = 0;
-  WP * tmp = head;
-  WP * ptmp = NULL;
-  while(tmp != NULL){//找wp的在head里的前驱
-	if(tmp == wp)break;
-	ptmp = tmp;
-	tmp = tmp->next;
-  }
-  if(tmp != wp){
-	printf("这个监视点并未使用");
-	return;
-  }
-  ptmp -> next = tmp->next;
   wp->next = free_;
   free_ = wp;
   return;
@@ -60,10 +47,38 @@ int set_wp(char *e){
   char*tmp = e;
   strcpy(p->expression, tmp);
   free(tmp);
-  return 0;
+  return p->NO;
 }
 
+bool delete_wp(int  NO){
+  WP *p, *pp = NULL;
+  for(p = head;p != NULL; p = p->next){
+	if(p->NO == NO)break;
+  }
+  if(p == NULL)return false;
+  else if(pp == NULL)head = p->next;
+  else pp->next = p->next;
+  free_wp(p);
+  return true;
+}
 
+void delete_all_wp(){//需要测试
+  WP* p,*np;
+  for(p = head; p!=NULL;p = np){
+	np = p->next;
+	free_wp(p);
+  }
+  head = NULL;
+}
+
+void print_wp(){
+  printf("Num        Expr        Value\n");
+  WP* tmp = head;
+  for(;tmp!=NULL;tmp = tmp->next){
+	printf("'%d'        '%s'        '%u'\n", tmp->NO, tmp->expression, tmp->val);
+  }
+  return;
+}
 
 
 
