@@ -6,6 +6,8 @@
 typedef struct watchpoint {
   int NO;
   struct watchpoint *next;
+  char expression[64];//表达式
+  uint32_t val;//结果
 
   /* TODO: Add more members if necessary */
 

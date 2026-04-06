@@ -41,6 +41,8 @@ static int cmd_si(char *args);
 static int cmd_info(char *args);
 static int cmd_x(char *args);
 static int cmd_p(char *args);
+static int cmd_w(char *args);
+static int cmd_d(char *args);
 static struct {
   char *name;
   char *description;
@@ -52,7 +54,9 @@ static struct {
   {"si","Execute N instructions, the default number is 1", cmd_si},
   {"info", "print the state of reg/watchpoint", cmd_info},
   {"x", "scan the memory", cmd_x},
-  {"p", "calculate the value of the expr", cmd_p}
+  {"p", "calculate the value of the expr", cmd_p},
+  {"w", "set watchpoint", cmd_w},
+  {"d", "delete watchpoint", cmd_d}
   /* TODO: Add more commands */
 
 };
@@ -177,6 +181,14 @@ static int cmd_p(char *args){
   } else {
 	printf("%d\n", val);
   }
+  return 0;
+}
+
+static int cmd_w(char *args){
+  return 0;
+}
+
+static int cmd_d(char *args){
   return 0;
 }
 
