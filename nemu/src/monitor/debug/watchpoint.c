@@ -46,7 +46,6 @@ int set_wp(char *e){
   p->val = val;
   char*tmp = e;
   strcpy(p->expression, tmp);
-  free(tmp);
   return p->NO;
 }
 
