@@ -76,7 +76,7 @@ void print_wp(){
   printf("Num        Expr        Value\n");
   WP* tmp = head;
   for(;tmp!=NULL;tmp = tmp->next){
-	printf("'%d'        '%s'        '%u'\n", tmp->NO, tmp->expression, tmp->val);
+	printf("%d        %s        %u\n", tmp->NO, tmp->expression, tmp->val);
   }
   return;
 }
