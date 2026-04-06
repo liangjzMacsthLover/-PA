@@ -268,9 +268,9 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	}
     }//单目
     else{
-	uint32_t val = 0;
+	uint32_t val = eval(op+1,q,success);
 	switch (op_type){
-              case TK_NEG: return 0 - eval(op+1,q,success);
+              case TK_NEG: return 0 - val;
 	      case TK_DEREF: return vaddr_read(val, 4);
 	      default: assert(0);
         }
