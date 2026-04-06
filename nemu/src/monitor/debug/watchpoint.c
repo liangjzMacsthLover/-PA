@@ -80,7 +80,9 @@ void print_wp(){
   return;
 }
 
-
+WP* get_head(){//为了在cpu_exec里用
+  return head;
+}
 
 
 

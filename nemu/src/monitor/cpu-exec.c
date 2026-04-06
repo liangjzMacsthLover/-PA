@@ -8,7 +8,6 @@
  * You can modify this value as you want.
  */
 #define MAX_INSTR_TO_PRINT 10
-extern WP *head;
 int nemu_state = NEMU_STOP;
 
 void exec_wrapper(bool);
@@ -31,7 +30,7 @@ void cpu_exec(uint64_t n) {
 #ifdef DEBUG
     /* TODO: check watchpoints here. */
     WP* tmp;
-    
+    WP* head = get_head();
     for(tmp = head;tmp!=NULL;tmp = tmp->next){
 	bool success;
 	uint32_t val = expr(tmp->expression, &success);

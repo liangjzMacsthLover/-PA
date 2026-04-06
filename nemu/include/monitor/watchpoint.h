@@ -17,4 +17,5 @@ int set_wp(char*e);
 bool delete_wp(int NO);
 void delete_all_wp();
 void print_wp();
+WP* get_head();
 #endif
