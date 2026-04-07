@@ -16,20 +16,18 @@ enum { R_AL, R_CL, R_DL, R_BL, R_AH, R_CH, R_DH, R_BH };
 
 typedef struct {
     union {
-        // 命名寄存器：顺序必须是 EAX, ECX, EDX, EBX, ESP, EBP, ESI, EDI
         struct {
             rtlreg_t eax, ecx, edx, ebx, esp, ebp, esi, edi;
         };
 
-        // 核心：gpr[8] 每个元素都支持 32/16/8 位访问
         union {
-            uint32_t _32;  // 32位 寄存器
-            uint16_t _16;  // 16位 寄存器 (ax, cx, dx, bx...)
-            uint8_t  _8[2];// 8位 寄存器: _8[0]=al, _8[1]=ah
+            uint32_t _32;  
+            uint16_t _16;  
+            uint8_t  _8[2];
         } gpr[8];
     };
 
-    vaddr_t eip;  // 指令指针
+    vaddr_t eip;  
 } CPU_state;
 
 extern CPU_state cpu;

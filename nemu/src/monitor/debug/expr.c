@@ -137,7 +137,7 @@ static bool make_token(char *e) {
         		return false;  // 拒绝
    		}
 		strncpy(tokens[nr_token].str, substr_start, substr_len);
-		tokens[nr_token].str[substr_len] = '\0';  // 必须手动结束
+		tokens[nr_token].str[substr_len] = '\0';  
 		++nr_token;
 		break;
 }

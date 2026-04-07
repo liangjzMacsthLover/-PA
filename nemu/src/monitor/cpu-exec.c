@@ -41,6 +41,10 @@ void cpu_exec(uint64_t n) {
 		nemu_state = NEMU_STOP;
 	}
     }
+    if(nemu_state == NEMU_STOP){
+	printf("触发监视点\n");
+	return;
+    }
 #endif
 
 #ifdef HAS_IOE

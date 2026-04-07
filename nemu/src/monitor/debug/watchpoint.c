@@ -53,8 +53,9 @@ int set_wp(char *e){
 
 bool delete_wp(int  NO){
   WP *p, *pp = NULL;
-  for(p = head;p != NULL; pp = p,p = p->next){
+  for(p = head;p != NULL; p = p->next){
 	if(p->NO == NO)break;
+	pp = p;
   }
   if(p == NULL)return false;
   else if(pp == NULL)head = p->next;

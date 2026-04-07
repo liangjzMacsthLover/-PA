@@ -123,7 +123,7 @@ static int cmd_info(char *args){
                gpr8[i], cpu.gpr[i]._8[1]);
         }
 
-    // pc(eip)
+    // eip
         printf("pc  %010x\n", cpu.eip);
   }
   else if(arg[0] == 'w'){
@@ -174,14 +174,14 @@ static int cmd_x(char *args){
 
 static int cmd_p(char *args){
   if(args == NULL) { 
-	puts("Command format: \"p EXPR\"");
+	puts("指令格式: \"p EXPR\"");
 	return 0;
   }
 
   bool success;
   uint32_t val = expr(args, &success);
   if(!success) {
-	printf("invalid expression: '%s'\n", args);
+	printf("非法表达式: '%s'\n", args);
   } else {
 	printf("%d\n", val);
   }
@@ -215,7 +215,7 @@ static int cmd_d(char *args){
 				delete_all_wp();
 				return 0;
 			case 'n': return 0;
-			default: puts("Please answer y or n.");
+			default: puts("请回答 y or n.");
 		}
 	}
   }	
