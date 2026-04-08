@@ -182,9 +182,9 @@ uint32_t expr(char *e, bool *success) {
   }
   /* TODO: Insert codes to evaluate the expression. */
   for (int i = 0;i < nr_token; i++){
-	if(tokens[i].type == '-' && (i == 0 || tokens[i-1].type != TK_NUMBER || tokens[i-1].type != TK_NUMBER_HEX || tokens[i-1].type != TK_REGISTER || tokens[i-1].type != ')')){ tokens[i].type = TK_NEG; tokens[i].precedence = OP_LV2_1;
+	if(tokens[i].type == '-' && (i == 0 || (tokens[i-1].type != TK_NUMBER && tokens[i-1].type != TK_NUMBER_HEX && tokens[i-1].type != TK_REGISTER && tokens[i-1].type != ')'))){ tokens[i].type = TK_NEG; tokens[i].precedence = OP_LV2_1;
   	}
-	if(tokens[i].type == '*' && (i == 0 || tokens[i-1].type != TK_NUMBER || tokens[i-1].type != TK_NUMBER_HEX || tokens[i-1].type != TK_REGISTER || tokens[i-1].type != ')')){tokens[i].type = TK_DEREF; tokens[i].precedence = OP_LV2_2;}
+	if(tokens[i].type == '*' && (i == 0 || (tokens[i-1].type != TK_NUMBER && tokens[i-1].type != TK_NUMBER_HEX && tokens[i-1].type != TK_REGISTER && tokens[i-1].type != ')'))){tokens[i].type = TK_DEREF; tokens[i].precedence = OP_LV2_2;}
   }
   *success = true;
   return eval(0,nr_token - 1, success);
@@ -256,10 +256,10 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	uint32_t val1 = eval(p,op-1,success);
 	uint32_t val2 = eval(op+1,q,success);
 	switch (op_type){
-	      case '+': printf("%u\n",val1 + val2);return val1+val2;
-	      case '-': printf("%u\n",val1 - val2);return val1 - val2;
-	      case '*': printf("%u %u %u\n",val1,val2,val1 * val2);return val1 * val2;
-	      case '/': printf("%u\n",val1 / val2);return val1 / val2;//除0怎么办
+	      case '+': return val1+val2;
+	      case '-': return val1 - val2;
+	      case '*': return val1 * val2;
+	      case '/': return val1 / val2;//除0怎么办
 	      case TK_EQ: return val1 == val2;
 	      case TK_NOTEQ: return val1 != val2;
 	      case TK_AND: return val1 && val2;
@@ -273,7 +273,7 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	switch (op_type){
               case TK_NEG: return 0 - val;
 	      case TK_DEREF:
-			printf("错误定位到解引用");
+			//printf("错误定位到解引用");
 			return vaddr_read(val, 4);
 	      default: assert(0);
         }
