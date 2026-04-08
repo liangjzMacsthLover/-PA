@@ -273,6 +273,7 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	switch (op_type){
               case TK_NEG: return 0 - val;
 	      case TK_DEREF:
+			printf("错误定位到解引用");
 			return vaddr_read(val, 4);
 	      default: assert(0);
         }
