@@ -256,10 +256,10 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	uint32_t val1 = eval(p,op-1,success);
 	uint32_t val2 = eval(op+1,q,success);
 	switch (op_type){
-	      case '+': return val1+val2;
-	      case '-': return val1 - val2;
-	      case '*': return val1 * val2;
-	      case '/': return val1 / val2;//除0怎么办
+	      case '+': printf("%u\n",val1 + val2);return val1+val2;
+	      case '-': printf("%u\n",val1 + val2);return val1 - val2;
+	      case '*': printf("%u\n",val1 + val2);return val1 * val2;
+	      case '/': printf("%u\n",val1 + val2);return val1 / val2;//除0怎么办
 	      case TK_EQ: return val1 == val2;
 	      case TK_NOTEQ: return val1 != val2;
 	      case TK_AND: return val1 && val2;
