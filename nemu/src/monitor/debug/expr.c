@@ -259,7 +259,7 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	      case '+': return val1+val2;
 	      case '-': return val1 - val2;
 	      case '*': return val1 * val2;
-	      case '/': return val1 / val2;//除0怎么办
+	      case '/': printf("%u %u %u/n",val1,val2,val1 / val2);return val1 / val2;//除0怎么办
 	      case TK_EQ: return val1 == val2;
 	      case TK_NOTEQ: return val1 != val2;
 	      case TK_AND: return val1 && val2;
