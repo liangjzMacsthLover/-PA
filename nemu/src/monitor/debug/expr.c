@@ -270,7 +270,7 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 			int32_t v1 = (int32_t)val1;
 			int32_t v2 = (int32_t)val2;
 			if(v2 == 0) { *success = false; return 0; }
-			printf("%u %u %u\n",val1,val2,val1 / val2);
+			//printf("%u %u %u\n",val1,val2,val1 / val2);
 			return (uint32_t)(v1 / v2);
 	      }
 	      case TK_EQ: return val1 == val2;
