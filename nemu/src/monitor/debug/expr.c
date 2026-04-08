@@ -256,9 +256,15 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	uint32_t val1 = eval(p,op-1,success);
 	uint32_t val2 = eval(op+1,q,success);
 	switch (op_type){
-	      case '+': printf("%u %u %u\n",val1,val2,val1 + val2);return val1+val2;
-	      case '-': printf("%u %u %u\n",val1,val2,val1 - val2);return (uint32_t)((int32_t)val1 - (int32_t)val2);
-	      case '*': printf("%u %u %u\n",val1,val2,val1 * val2);return val1 * val2;
+	      case '+': 
+			//printf("%u %u %u\n",val1,val2,val1 + val2);
+			return val1+val2;
+	      case '-': 
+			//printf("%u %u %u\n",val1,val2,val1 - val2);
+			return (uint32_t)((int32_t)val1 - (int32_t)val2);
+	      case '*': 
+			//printf("%u %u %u\n",val1,val2,val1 * val2);
+			return val1 * val2;
 	      case '/': {
 			// 除0处理 + 有符号除法
 			int32_t v1 = (int32_t)val1;
