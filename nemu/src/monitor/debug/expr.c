@@ -256,10 +256,17 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	uint32_t val1 = eval(p,op-1,success);
 	uint32_t val2 = eval(op+1,q,success);
 	switch (op_type){
-	      case '+': printf("%u %u %u/n",val1,val2,val1 + val2);return val1+val2;
-	      case '-': printf("%u %u %u/n",val1,val2,val1 - val2);return val1 - val2;
-	      case '*': printf("%u %u %u/n",val1,val2,val1 * val2);return val1 * val2;
-	      case '/': printf("%u %u %u/n",val1,val2,val1 / val2);return val1 / val2;//除0怎么办
+	      case '+': printf("%u %u %u\n",val1,val2,val1 + val2);return val1+val2;
+	      case '-': printf("%u %u %u\n",val1,val2,val1 - val2);return (uint32_t)((int32_t)val1 - (int32_t)val2);
+	      case '*': printf("%u %u %u\n",val1,val2,val1 * val2);return val1 * val2;
+	      case '/': {
+			// 除0处理 + 有符号除法
+			int32_t v1 = (int32_t)val1;
+			int32_t v2 = (int32_t)val2;
+			if(v2 == 0) { *success = false; return 0; }
+			printf("%u %u %u\n",val1,val2,val1 / val2);
+			return (uint32_t)(v1 / v2);
+	      }
 	      case TK_EQ: return val1 == val2;
 	      case TK_NOTEQ: return val1 != val2;
 	      case TK_AND: return val1 && val2;
@@ -271,7 +278,7 @@ uint32_t eval(uint32_t p, uint32_t q, bool *success){
 	uint32_t val = eval(op+1,q,success);
 	
 	switch (op_type){
-              case TK_NEG: return -val;
+              case TK_NEG: return (uint32_t)( -(int32_t)val );
 	      case TK_DEREF:
 			//printf("错误定位到解引用");
 			return vaddr_read(val, 4);
