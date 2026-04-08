@@ -183,7 +183,7 @@ static int cmd_p(char *args){
   if(!success) {
 	printf("非法表达式: '%s'\n", args);
   } else {
-	printf("%d\n", val);
+	printf("%u\n", val);
   }
   return 0;
 }
