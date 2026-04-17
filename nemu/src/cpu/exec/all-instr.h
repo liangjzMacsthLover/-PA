@@ -9,3 +9,4 @@ make_EHelper(nemu_trap);
 
 //control.c
 make_EHelper(call);
+make_EHelper(jmp);
