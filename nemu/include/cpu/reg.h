@@ -27,7 +27,11 @@ typedef struct {
         } gpr[8];
     };
 
-    vaddr_t eip;  
+    vaddr_t eip;
+    uint32_t ZF;   // 零标志
+    uint32_t SF;   // 符号标志
+    uint32_t CF;   // 进位标志
+    uint32_t OF;   // 溢出标志  
 } CPU_state;
 
 extern CPU_state cpu;

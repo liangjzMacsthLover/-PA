@@ -25,8 +25,8 @@ make_EHelper(jmp_rm) {
 
 make_EHelper(call) {
   // the target address is calculated at the decode stage
-  TODO();
-
+  rtl_push(&decoding.seq_eip);//把下一条指令压栈，也就是保存返回地址
+  decoding.is_jmp = 1;//跳转到目标地址
   print_asm("call %x", decoding.jmp_eip);
 }
 
