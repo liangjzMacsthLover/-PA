@@ -6,8 +6,11 @@ make_EHelper(mov) {
 }
 
 make_EHelper(push) {
-  TODO();
-
+  //TODO();
+  if (id_dest->width == 1) {//取id_dest即目标寄存器，是立即数，进行符号拓展
+	id_dest->val = (int32_t)(int8_t)id_dest->val;
+  }
+  rtl_push(&id_dest->val);
   print_asm_template1(push);
 }
 

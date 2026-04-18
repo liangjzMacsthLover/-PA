@@ -10,3 +10,6 @@ make_EHelper(nemu_trap);
 //control.c
 make_EHelper(call);
 make_EHelper(jmp);
+
+//data_mov.c
+make_EHelper(push);
