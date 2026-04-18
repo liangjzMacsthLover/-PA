@@ -7,8 +7,30 @@ make_EHelper(add) {
 }
 
 make_EHelper(sub) {
-  TODO();
+  //TODO();
+  rtl_sub(&t2, &id_dest->val, &id_src->val);//将目标操作数与源操作数的差存在t2寄存器
+  //  更新 ZF(零标志) 和 SF(符号标志)
+  // 根据减法结果 t2 更新 零标志ZF 和 符号标志SF
+  // ZF = (t2 == 0) ? 1 : 0
+  // SF = 最高位（结果正负）
+  rtl_update_ZFSF(&t2, id_dest->width);
+  //更新cf
+  // rtl_sltu：无符号比较，判断 a < b ?
+  // 减法借位规则：当 被减数 < 结果 时，说明发生借位
+  rtl_sltu(&t0, &id_dest->val, &t2);  // t0 = (被减数 < 结果) ? 1 : 0
+  rtl_set_CF(&t0);                   // 将 t0 的值写入 CF 标志位
 
+  // OF 
+  // 被减数与减数符号不同，且被减数与结果符号不同 → 溢出
+  rtl_xor(&t0, &id_dest->val, &id_src->val);  // t0 = 被减数符号 ^ 减数符号（判断符号是否不同）
+  rtl_xor(&t1, &id_dest->val, &t2);           // t1 = 被减数符号 ^ 结果符号（判断符号是否不同）
+  
+  rtl_and(&t0, &t0, &t1);         // t0 = t0 & t1，同时满足才会溢出
+  rtl_msb(&t0, &t0, id_dest->width); // 取出最高位（真正的溢出判断结果）
+  rtl_set_OF(&t0);                // 将值写入 OF 标志位
+
+  // 将减法新结果 t2 写回到 dest
+  operand_write(id_dest, &t2);
   print_asm_template2(sub);
 }
 

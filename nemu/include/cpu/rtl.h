@@ -187,7 +187,7 @@ static inline void rtl_msb(rtlreg_t* dest, const rtlreg_t* src1, int width) {
 static inline void rtl_update_ZF(const rtlreg_t* result, int width) {
   // eflags.ZF <- is_zero(result[width * 8 - 1 .. 0])
   //TODO();
-  cpu.ZF = (*result == 0);
+  cpu.eflags.ZF = (*result == 0);
 }
 
 static inline void rtl_update_SF(const rtlreg_t* result, int width) {
@@ -195,7 +195,7 @@ static inline void rtl_update_SF(const rtlreg_t* result, int width) {
   //TODO();
   //实现符号位更新
   rtl_msb(&t0, result, width);   // 拿最高位（符号位）
-  cpu.SF = t0;            // 放进 SF
+  cpu.eflags.SF = t0;            // 放进 SF
 }
 
 static inline void rtl_update_ZFSF(const rtlreg_t* result, int width) {

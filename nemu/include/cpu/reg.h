@@ -28,10 +28,18 @@ typedef struct {
     };
 
     vaddr_t eip;
-    uint32_t ZF;   // 零标志
-    uint32_t SF;   // 符号标志
-    uint32_t CF;   // 进位标志
-    uint32_t OF;   // 溢出标志  
+    union//标志寄存器
+  {
+      rtlreg_t eflags_init;
+      struct
+      {
+          unsigned int CF:1;//进位
+          unsigned int ZF:1;//0
+          unsigned int SF:1;//符号
+          unsigned int IF:1;//中断
+          unsigned int OF:1;//溢出
+      };
+  }eflags;
 } CPU_state;
 
 extern CPU_state cpu;

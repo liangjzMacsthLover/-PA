@@ -15,8 +15,9 @@ make_EHelper(push) {
 }
 
 make_EHelper(pop) {
-  TODO();
-
+  //TODO();
+  rtl_pop(&t0);//弹出栈顶
+  operand_write(id_dest, &t0);//把栈顶数据传到id_dest
   print_asm_template1(pop);
 }
 
