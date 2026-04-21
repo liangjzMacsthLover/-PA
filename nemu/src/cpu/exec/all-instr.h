@@ -15,9 +15,13 @@ make_EHelper(ret);
 make_EHelper(push);
 make_EHelper(pop);
 make_EHelper(lea);
+make_EHelper(xchg);
 //arith.c
 make_EHelper(sub);
 
 //logic.c
 make_EHelper(xor);
 make_EHelper(and);
+
+//special.c
+make_EHelper(nop);
