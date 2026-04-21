@@ -29,15 +29,44 @@ make_EHelper(xor) {
 }
 
 make_EHelper(or) {
-  TODO();
-
+  //TODO();
+  rtl_or(&t2,&id_dest->val,&id_src->val);
+  //标志寄存器赋值
+  rtl_update_ZFSF(&t2, id_dest->width);
+  rtl_set_CF(&tzero);//只能用零寄存器来
+  rtl_set_OF(&tzero);
+  operand_write(id_dest, &t2);
   print_asm_template2(or);
 }
 
 make_EHelper(sar) {
-  TODO();
-  // unnecessary to update CF and OF in NEMU
+  //TODO();
 
+  rtl_sar(&t0, &id_dest->val, &id_src->val);
+
+
+  rtl_update_ZFSF(&t0, id_dest->width);
+  if (id_src->val > 0) {
+    // 计算要移动的位数
+    rtlreg_t shift = id_src->val - 1;
+
+    // 右移把最后要移出的位放到最低位
+    rtl_shr(&t1, &id_dest->val, &shift);
+
+    // 取出最低位
+    t2 = t1 & 1;
+
+
+    rtl_set_CF(&t2);
+  } else {
+    rtl_set_CF(&tzero);
+  }
+
+
+  rtl_set_OF(&tzero);
+
+  // 写回结果
+  operand_write(id_dest, &t0);
   print_asm_template2(sar);
 }
 
