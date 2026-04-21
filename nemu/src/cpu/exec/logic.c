@@ -7,8 +7,13 @@ make_EHelper(test) {
 }
 
 make_EHelper(and) {
-  TODO();
-
+  //TODO();
+  rtl_and(&t2,&id_dest->val,&id_src->val);
+  //标志寄存器赋值
+  rtl_update_ZFSF(&t2, id_dest->width);
+  rtl_set_CF(&tzero);//只能用零寄存器来
+  rtl_set_OF(&tzero);
+  operand_write(id_dest, &t2);
   print_asm_template2(and);
 }
 
