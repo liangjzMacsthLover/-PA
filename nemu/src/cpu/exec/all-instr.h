@@ -26,5 +26,6 @@ make_EHelper(xor);
 make_EHelper(and);
 make_EHelper(or);
 make_EHelper(sar);
+make_EHelper(setcc);
 //special.c
 make_EHelper(nop);
