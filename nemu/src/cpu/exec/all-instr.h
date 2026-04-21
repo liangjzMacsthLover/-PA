@@ -19,6 +19,7 @@ make_EHelper(xchg);
 //arith.c
 make_EHelper(sub);
 make_EHelper(add);
+make_EHelper(cmp);
 //logic.c
 make_EHelper(xor);
 make_EHelper(and);
