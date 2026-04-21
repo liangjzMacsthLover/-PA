@@ -2,7 +2,20 @@
 
 make_EHelper(add) {
   TODO();
+  rtl_add(&t2, &id_dest->val, &id_src->val);
+  rtl_update_ZFSF(&t2, id_dest->width);
+  // 加法 CF 规则：结果 < 被加数 → 有进位
+  rtl_sltu(&t1, &t0, &id_dest->val);
+  rtl_set_CF(&t1);
 
+  // 两个正数相加变负 OR 两个负数相加变正 → OF=1
+  rtl_xor(&t1, &id_dest->val, &t0);      // 被加数符号 异或 结果符号
+  rtl_xor(&t2, &id_src->val, &t0);       // 加数符号 异或 结果符号
+  rtl_and(&t1, &t1, &t2);                // 同时满足 → 溢出
+  rtl_msb(&t1, &t1, id_dest->width);      // 取最高位
+  rtl_set_OF(&t1);
+
+  operand_write(id_dest, &t0);
   print_asm_template2(add);
 }
 
