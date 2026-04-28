@@ -18,6 +18,7 @@ make_EHelper(pop);
 make_EHelper(lea);
 make_EHelper(xchg);
 make_EHelper(movzx);
+make_EHelper(leave);
 //arith.c
 make_EHelper(sub);
 make_EHelper(add);
