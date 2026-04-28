@@ -11,6 +11,7 @@ make_EHelper(nemu_trap);
 make_EHelper(call);
 make_EHelper(jmp);
 make_EHelper(ret);
+make_EHelper(jcc);
 //data_mov.c
 make_EHelper(push);
 make_EHelper(pop);
