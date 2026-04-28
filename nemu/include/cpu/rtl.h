@@ -156,7 +156,7 @@ static inline void rtl_pop(rtlreg_t* dest) {
   // dest <- M[esp]
   // esp <- esp + 4
   //TODO();
-  *dest = vaddr_read(cpu.esp, 4);//读出
+  rtl_lm(dest, &cpu.esp, 4);
   cpu.esp += 4;//下移
 }
 
