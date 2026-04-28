@@ -149,6 +149,9 @@ static inline void rtl_push(const rtlreg_t* src1) {
   // M[esp] <- src1
   //TODO();
   cpu.esp -= 4;//上移
+  static int push_count = 0;
+  printf("[%d] push: esp 变成 0x%08x, 写入值 0x%08x\n", push_count++, cpu.esp, *src1);
+  if (cpu.esp >= 0x80000000) assert(0); // 一旦esp变负，立刻停住
   rtl_sm(&cpu.esp, 4, src1);//写入
 }
 
