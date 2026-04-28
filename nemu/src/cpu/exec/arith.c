@@ -1,21 +1,30 @@
 #include "cpu/exec.h"
 
 make_EHelper(add) {
-  //TODO();
-  rtl_add(&t2, &id_dest->val, &id_src->val);
-  rtl_update_ZFSF(&t2, id_dest->width);
-  // 加法 CF 规则：结果 < 被加数 → 有进位
+  // 1. 先把结果算出来，存在 t0 里（后面要用）
+  rtl_add(&t0, &id_dest->val, &id_src->val);
+  
+  // 2. 更新 ZF 和 SF
+  rtl_update_ZFSF(&t0, id_dest->width);
+  
+  // 3. 计算 CF：结果(t0) < 被加数(id_dest->val) → 有进位
   rtl_sltu(&t1, &t0, &id_dest->val);
   rtl_set_CF(&t1);
-
-  // 两个正数相加变负 OR 两个负数相加变正 → OF=1
-  rtl_xor(&t1, &id_dest->val, &t0);      // 被加数符号 异或 结果符号
-  rtl_xor(&t2, &id_src->val, &t0);       // 加数符号 异或 结果符号
-  rtl_and(&t1, &t1, &t2);                // 同时满足 → 溢出
-  rtl_msb(&t1, &t1, id_dest->width);      // 取最高位
+  
+  // 4. 计算 OF：两个正数相加变负 OR 两个负数相加变正
+  // 符号位：被加数(dest) ^ 结果(t0)
+  rtl_xor(&t1, &id_dest->val, &t0);
+  // 符号位：加数(src) ^ 结果(t0)
+  rtl_xor(&t2, &id_src->val, &t0);
+  // 同时满足 → 溢出
+  rtl_and(&t1, &t1, &t2);
+  // 取最高位
+  rtl_msb(&t1, &t1, id_dest->width);
   rtl_set_OF(&t1);
-
+  
+  // 5. 把结果(t0)写回目的操作数
   operand_write(id_dest, &t0);
+  
   print_asm_template2(add);
 }
 
