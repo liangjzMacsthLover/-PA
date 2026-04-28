@@ -148,6 +148,7 @@ static inline void rtl_push(const rtlreg_t* src1) {
   // esp <- esp - 4
   // M[esp] <- src1
   //TODO();
+printf("       当前指令 EIP: 0x%08x\n", cpu.eip);
   cpu.esp -= 4;//上移
   static int push_count = 0;
   printf("[%d] push: esp 变成 0x%08x, 写入值 0x%08x\n", push_count++, cpu.esp, *src1);
