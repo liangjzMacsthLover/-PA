@@ -1,6 +1,7 @@
 #include "cpu/exec.h"
 
 make_EHelper(mov) {
+  printf("mov: src=%08x, dest=%08x\n", id_src->val, id_dest->val);
   operand_write(id_dest, &id_src->val);
   print_asm_template2(mov);
 }
