@@ -12,6 +12,13 @@ uint8_t pmem[PMEM_SIZE];
 /* Memory accessing interfaces */
 
 uint32_t paddr_read(paddr_t addr, int len) {
+  if (addr >= 0x80000000) {
+    printf("!!! 访问非法地址: 0x%08x, 当前 EIP: 0x%08x !!!\n", addr, cpu.eip);
+    assert(0); // 直接在这里停住
+  }
+
+  // 原来的断言
+  assert(addr < (128 * 1024 * 1024));
   return pmem_rw(addr, uint32_t) & (~0u >> ((4 - len) << 3));
 }
 
