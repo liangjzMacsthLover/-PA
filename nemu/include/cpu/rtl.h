@@ -198,8 +198,9 @@ static inline void rtl_update_SF(const rtlreg_t* result, int width) {
   // eflags.SF <- is_sign(result[width * 8 - 1 .. 0])
   //TODO();
   //实现符号位更新
-  rtl_msb(&t0, result, width);   // 拿最高位（符号位）
-  cpu.eflags.SF = t0;            // 放进 SF
+  int sf = 0;
+  sf = (*result >> (width * 8 - 1)) & 0x1;
+  cpu.eflags.SF = sf;
 }
 
 static inline void rtl_update_ZFSF(const rtlreg_t* result, int width) {
