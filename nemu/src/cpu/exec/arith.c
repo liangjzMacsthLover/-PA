@@ -76,8 +76,30 @@ make_EHelper(cmp) {
 }
 
 make_EHelper(inc) {
-  TODO();
+  //TODO();
+  t0 = 1;//要加的
+  rtl_add(&t2, &id_dest->val, &t0);
+  operand_write(id_dest, &t2);
+ 
+  rtl_update_ZFSF(&t2, id_dest->width);
+//of
+// 1. t0 = 原值 异或 1（因为 inc 是 +1，源操作数固定是 1）,id_dest->val还是原值
+rtl_xor(&t0, &id_dest->val, &id_src->val);
 
+// 2. t0 = ~t0 （按位取反）
+rtl_not(&t0);
+//前两句判断原值和1的符号是否相同
+// 3. t1 = 原值 异或 新值（结果）
+rtl_xor(&t1, &id_dest->val, &t2);
+
+// 4. t0 = t0 & t1
+rtl_and(&t0, &t0, &t1);
+
+// 5. 取出最高位（符号位）
+rtl_msb(&t0, &t0, id_dest->width);
+
+// 6. 设置 OF
+rtl_set_OF(&t0);
   print_asm_template1(inc);
 }
 
