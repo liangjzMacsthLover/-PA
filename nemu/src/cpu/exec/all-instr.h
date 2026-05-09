@@ -27,6 +27,8 @@ make_EHelper(cmp);
 make_EHelper(adc);
 make_EHelper(dec);
 make_EHelper(inc);
+make_EHelper(imul1);
+make_EHelper(imul2);
 //logic.c
 make_EHelper(xor);
 make_EHelper(and);
