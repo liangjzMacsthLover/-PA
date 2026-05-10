@@ -31,6 +31,7 @@ make_EHelper(inc);
 make_EHelper(imul1);
 make_EHelper(imul2);
 make_EHelper(mul);
+make_EHelper(idiv);
 //logic.c
 make_EHelper(xor);
 make_EHelper(and);
