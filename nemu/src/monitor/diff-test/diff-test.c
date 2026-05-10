@@ -150,7 +150,7 @@ void difftest_step(uint32_t eip) {
   // TODO: Check the registers state with QEMU.
   // Set `diff` as `true` if they are not the same.
   //TODO();
-
+printf("difftest step: pc = 0x%08x\n", eip);
   if (r.eax != cpu.eax) {
   Log("eax: %x %x", r.eax, cpu.eax);
   diff = true;
