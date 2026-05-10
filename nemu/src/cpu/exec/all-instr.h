@@ -13,6 +13,7 @@ make_EHelper(jmp);
 make_EHelper(ret);
 make_EHelper(jcc);
 make_EHelper(jmp_rm);
+make_EHelper(call_rm);
 //data_mov.c
 make_EHelper(push);
 make_EHelper(pop);

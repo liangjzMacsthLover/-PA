@@ -38,7 +38,11 @@ make_EHelper(ret) {
 }
 
 make_EHelper(call_rm) {
-  TODO();
-
+  //TODO();
+//这个指令是绝对地址的call
+  rtl_push(&decoding.seq_eip);//压栈
+//设置decoding的属性
+  decoding.jmp_eip = id_dest->val;
+  decoding.is_jmp = 1;
   print_asm("call *%s", id_dest->str);
 }
