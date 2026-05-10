@@ -21,6 +21,7 @@ make_EHelper(xchg);
 make_EHelper(movzx);
 make_EHelper(leave);
 make_EHelper(cltd);
+make_EHelper(movsx);
 //arith.c
 make_EHelper(sub);
 make_EHelper(add);
