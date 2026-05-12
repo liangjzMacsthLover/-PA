@@ -58,10 +58,8 @@ static inline void load_img() {
   }
   else {
     int ret;
-
     FILE *fp = fopen(img_file, "rb");
     Assert(fp, "Can not open '%s'", img_file);
-
     Log("The image is %s", img_file);
 
     fseek(fp, 0, SEEK_END);

@@ -96,11 +96,9 @@ void init_difftest(void) {
     Log("Connect to QEMU successfully");
 
     atexit(gdb_exit);
-
     // put the MBR code to QEMU to enable protected mode
     bool ok = gdb_memcpy_to_qemu(0x7c00, mbr, sizeof(mbr));
     assert(ok == 1);
-
     union gdb_regs r;
     gdb_getregs(&r);
 
@@ -109,7 +107,6 @@ void init_difftest(void) {
     r.cs = 0x0000;
     ok = gdb_setregs(&r);
     assert(ok == 1);
-
     // execute enough instructions to enter protected mode
     int i;
     for (i = 0; i < 20; i ++) {
@@ -187,6 +184,9 @@ if (r.eip != cpu.eip) {
   Log("eip: %x %x", r.eip, cpu.eip);
   diff = true;
 }
+/*
+if(r.eflags != cpu.eflags){
+}*/
   if (diff) {
     nemu_state = NEMU_END;
   }
