@@ -119,7 +119,7 @@ int init_monitor(int argc, char *argv[]) {
   /* Fork a child process to perform differential testing. */
   init_difftest();
 #endif
-
+printf("1");
   /* Load the image to memory. */
   load_img();
 
