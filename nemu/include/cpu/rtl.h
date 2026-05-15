@@ -8,7 +8,7 @@ extern const rtlreg_t tzero;
 
 /* RTL basic instructions */
 
-static inline void rtl_li(rtlreg_t* dest, uint32_t imm) {
+ inline void rtl_li(rtlreg_t* dest, uint32_t imm) {
   *dest = imm;
 }
 
@@ -196,7 +196,7 @@ static inline void rtl_update_ZF(const rtlreg_t* result, int width) {
   //TODO();
   cpu.eflags.ZF = (*result == 0);
 }
-static void rtl_update_SF(const rtlreg_t* result, int width) {
+static inline void rtl_update_SF(const rtlreg_t* result, int width) {
   // eflags.SF <- is_sign(result[width * 8 - 1 .. 0])
   //TODO();
   //实现符号位更新
