@@ -124,7 +124,7 @@ make_rtl_setget_eflags(OF)
 make_rtl_setget_eflags(ZF)
 make_rtl_setget_eflags(SF)
 
- inline void rtl_mv(rtlreg_t* dest, const rtlreg_t *src1) {
+static inline void rtl_mv(rtlreg_t* dest, const rtlreg_t *src1) {
   // dest <- src1
   //TODO();
   *dest = *src1;//把src1对应的值赋给dest寄存器
@@ -167,7 +167,7 @@ static inline void rtl_pop(rtlreg_t* dest) {
   cpu.esp += 4;
 }
 
-static inline void rtl_eq0(rtlreg_t* dest, const rtlreg_t* src1) {
+ inline void rtl_eq0(rtlreg_t* dest, const rtlreg_t* src1) {
   // dest <- (src1 == 0 ? 1 : 0)
   //TODO();
   *dest = (*src1 == 0);
