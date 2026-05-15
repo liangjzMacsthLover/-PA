@@ -197,7 +197,7 @@ static inline void rtl_update_ZF(const rtlreg_t* result, int width) {
   cpu.eflags.ZF = (*result == 0);
 }
 
-static inline void rtl_update_SF(const rtlreg_t* result, int width) {
+ inline void rtl_update_SF(const rtlreg_t* result, int width) {
   // eflags.SF <- is_sign(result[width * 8 - 1 .. 0])
   //TODO();
   //实现符号位更新

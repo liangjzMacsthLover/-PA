@@ -93,9 +93,7 @@ void init_difftest(void) {
     // father
 
     gdb_connect_qemu();
-Log("1");
     Log("Connect to QEMU successfully");
-Log("2");
     atexit(gdb_exit);
     // put the MBR code to QEMU to enable protected mode
     bool ok = gdb_memcpy_to_qemu(0x7c00, mbr, sizeof(mbr));
