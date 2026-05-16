@@ -183,9 +183,10 @@ if (r.eip != cpu.eip) {
   Log("eip: %x %x", r.eip, cpu.eip);
   diff = true;
 }
-/*
-if(r.eflags != cpu.eflags){
-}*/
+
+if(r.eflags != cpu.eflags.eflags_init){
+  Log("eflags mismatch: ref=0x%08x, nemu=0x%08x", r.eflags, cpu.eflags.eflags_init);
+}
   if (diff) {
     nemu_state = NEMU_END;
   }
